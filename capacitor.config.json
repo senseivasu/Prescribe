@@ -1,0 +1,8 @@
+{
+  "appId": "com.prescribe.app",
+  "appName": "Prescribe",
+  "webDir": "dist",
+  "android": {
+    "allowMixedContent": false
+  }
+}

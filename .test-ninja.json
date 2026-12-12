@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "profile": {
+    "runtime": "node-javascript-react",
+    "surfaces": ["web-ui", "desktop-electron", "mobile-capacitor"]
+  },
+  "installedSuites": {
+    "static": {
+      "label": "Static & Build (oxlint + vite build)",
+      "command": "npm.cmd run lint && npm.cmd run build"
+    },
+    "unit": {
+      "label": "Unit & Boundary (Vitest)",
+      "command": "npm.cmd test",
+      "dir": "src"
+    },
+    "e2e": {
+      "label": "Playwright E2E Simulations",
+      "command": "npm.cmd run test:e2e",
+      "dir": "e2e"
+    },
+    "mobile": {
+      "label": "Mobile / Capacitor Android",
+      "command": "npm.cmd run android:build",
+      "dir": "android"
+    }
+  }
+}
