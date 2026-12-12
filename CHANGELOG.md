@@ -15,6 +15,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   - One-click **`?`** toggle on every chip, **`Mark all ?`** / **`Clear all ?`** bulk toggle for comorbidities, and `? <term>` search shorthand (formatted with trailing `?`, e.g., `Major Depressive Disorder ?`).
   - Custom diagnosis fallback for non-DSM medical comorbidities.
 - **Test-Ninja Multi-Layer Test Suite** (`.test-ninja.json`, `e2e/prescribe.spec.js`): Added Playwright E2E browser simulations (full Rx workflow, Settings persistence, mobile viewport `390x844`) and expanded Vitest boundary tests.
+- **Documentation** (`README.md`): Added comprehensive feature, architecture, and development/testing documentation.
 
 ### Fixed
 - **Null/Undefined Dose Guard** (`rxUtils.js`): Prevented `TypeError` in `parseDoseValue` when passed `null` or `undefined`.
