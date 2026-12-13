@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
 import { Capacitor } from '@capacitor/core';
+import { App as CapacitorApp } from '@capacitor/app';
 import { StatusBar, Style } from '@capacitor/status-bar';
 import {
   AlertCircle,
@@ -110,6 +111,8 @@ export function App() {
   const [validationError, setValidationError] = useState('');
   const [pendingAction, setPendingAction] = useState(null);
   const [historyTarget, setHistoryTarget] = useState(null);
+  const [exitConfirmOpen, setExitConfirmOpen] = useState(false);
+  const backHandlerRef = useRef(null);
   const toastTimerRef = useRef(null);
   const printTimerRef = useRef(null);
   const errorTimerRef = useRef(null);
@@ -307,6 +310,55 @@ export function App() {
       setPage(targetPage);
     });
   };
+
+  useEffect(() => {
+    backHandlerRef.current = () => {
+      if (showSplash) {
+        setShowSplash(false);
+        return;
+      }
+      if (exitConfirmOpen) {
+        setExitConfirmOpen(false);
+        return;
+      }
+      if (pendingAction) {
+        setPendingAction(null);
+        return;
+      }
+      if (historyTarget) {
+        setHistoryTarget(null);
+        return;
+      }
+      if (page === 'prescribe' && mobileTab === 'preview') {
+        setMobileTab('form');
+        return;
+      }
+      if (page !== 'home') {
+        handleNavigate('home');
+        return;
+      }
+      setExitConfirmOpen(true);
+    };
+  });
+
+  useEffect(() => {
+    if (!Capacitor.isNativePlatform()) return undefined;
+    let listenerHandle = null;
+    let cancelled = false;
+    CapacitorApp.addListener('backButton', () => {
+      backHandlerRef.current?.();
+    }).then((handle) => {
+      if (cancelled) {
+        handle.remove();
+      } else {
+        listenerHandle = handle;
+      }
+    });
+    return () => {
+      cancelled = true;
+      listenerHandle?.remove();
+    };
+  }, []);
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'instant' });
@@ -855,6 +907,20 @@ export function App() {
           if (act) void act();
         }}
         onCancel={() => setPendingAction(null)}
+      />
+
+      <ConfirmDialog
+        open={exitConfirmOpen}
+        title="Exit Prescribe"
+        message="Are you sure you want to exit the app?"
+        confirmLabel="Exit App"
+        cancelLabel="Stay"
+        danger
+        onConfirm={() => {
+          setExitConfirmOpen(false);
+          CapacitorApp.exitApp();
+        }}
+        onCancel={() => setExitConfirmOpen(false)}
       />
     </div>
   );

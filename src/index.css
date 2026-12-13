@@ -232,6 +232,7 @@
 [data-zen-theme="obsidian-dark"] .zen-ui-scope .bg-white\/75,
 [data-zen-theme="obsidian-dark"] .zen-ui-scope .bg-white\/70,
 [data-zen-theme="obsidian-dark"] .zen-ui-scope .bg-white\/60,
+[data-zen-theme="obsidian-dark"] .zen-ui-scope .bg-white\/55,
 [data-zen-theme="obsidian-dark"] .zen-ui-scope .bg-white\/50,
 [data-zen-theme="obsidian-dark"] .zen-ui-scope .bg-white\/40,
 [data-zen-theme="obsidian-dark"] .zen-ui-scope .bg-white\/35 {
@@ -281,6 +282,35 @@
 [data-zen-theme="obsidian-dark"] .zen-ui-scope .bg-slate-900 {
   background-color: #1e293b;
   border: 1px solid rgba(148, 163, 184, 0.28);
+}
+
+[data-zen-theme="obsidian-dark"] .zen-ui-scope .bg-teal-50\/45 {
+  background-color: rgba(13, 148, 136, 0.12);
+}
+
+[data-zen-theme="obsidian-dark"] .zen-ui-scope .bg-teal-100 {
+  background-color: rgba(13, 148, 136, 0.24);
+}
+
+[data-zen-theme="obsidian-dark"] .zen-ui-scope .border-teal-200\/90,
+[data-zen-theme="obsidian-dark"] .zen-ui-scope .border-teal-200\/80,
+[data-zen-theme="obsidian-dark"] .zen-ui-scope .border-slate-200\/90,
+[data-zen-theme="obsidian-dark"] .zen-ui-scope .border-slate-200\/80,
+[data-zen-theme="obsidian-dark"] .zen-ui-scope .border-slate-200\/70 {
+  border-color: rgba(148, 163, 184, 0.22);
+}
+
+[data-zen-theme="obsidian-dark"] .zen-ui-scope .text-teal-800,
+[data-zen-theme="obsidian-dark"] .zen-ui-scope .text-teal-700 {
+  color: #5eead4;
+}
+
+[data-zen-theme="obsidian-dark"] .zen-ui-scope .text-emerald-700 {
+  color: #6ee7b7;
+}
+
+[data-zen-theme="obsidian-dark"] .zen-ui-scope .text-sky-700 {
+  color: #7dd3fc;
 }
 
 .prescribe-logo-navy-stroke {
