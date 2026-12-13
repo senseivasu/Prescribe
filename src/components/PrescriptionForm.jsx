@@ -39,7 +39,11 @@ const COMMON_INVESTIGATIONS = [
   'Vitamin B12',
   'Vitamin D3',
   'MRI / CT Brain',
-  'Psychology Referral',
+  'IQ',
+  'SLD',
+  'Autism',
+  'ADHD',
+  'Psychotherapy',
 ];
 
 const STEPS = [

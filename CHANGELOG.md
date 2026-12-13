@@ -4,6 +4,18 @@ All notable changes to **Prescribe** will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [1.2.0] - 2026-12-13
+
+### Added
+- **In-App Changelog Card** (`SettingsPage.jsx`, `ChangelogCard.jsx`): Added a collapsible Changelog card in Clinic Settings showing the latest release notes (`v1.2.0`) and expandable full version history.
+- **Expanded Diagnostic Catalog** (`src/data/diagnosticCatalog.js`): Expanded psychiatric diagnostic entries and coverage across DSM-5-TR, ICD-10-CM, and ICD-11 catalogs.
+
+### Changed
+- **Layer-by-Layer Geometric Logo & Splash Water Animation** (`AppLogo.jsx`, `SplashScreen.jsx`, `index.css`):
+  - Reconstructed the app logo into 4 independent vector layers (clipped water/wave, unbroken glass + rim + shine, diagonal capsule, and medical cross) for both the splash screen and header.
+  - Replaced the single-bounce splash wave with a gentle bottom-up glass fill and a continuous **Tide Roll** side-to-side meniscus wave animation.
+  - Preserved crisp white glass reflection shine in `obsidian-dark` theme.
+
 ## [1.1.0] - 2026-12-13
 
 ### Added

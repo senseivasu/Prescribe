@@ -244,12 +244,29 @@
   color: #e2e8f0;
 }
 
+[data-zen-theme="obsidian-dark"] .zen-ui-scope .bg-slate-50,
+[data-zen-theme="obsidian-dark"] .zen-ui-scope .bg-slate-50\/90,
+[data-zen-theme="obsidian-dark"] .zen-ui-scope .bg-slate-50\/80 {
+  background-color: rgba(30, 41, 59, 0.78);
+}
+
+[data-zen-theme="obsidian-dark"] .zen-ui-scope .bg-sky-50,
+[data-zen-theme="obsidian-dark"] .zen-ui-scope .bg-sky-50\/90,
+[data-zen-theme="obsidian-dark"] .zen-ui-scope .bg-sky-50\/60 {
+  background-color: rgba(56, 189, 248, 0.16);
+}
+
+[data-zen-theme="obsidian-dark"] .zen-ui-scope .border-sky-200\/90 {
+  border-color: rgba(56, 189, 248, 0.35);
+}
+
 [data-zen-theme="obsidian-dark"] .zen-ui-scope .border-slate-200,
 [data-zen-theme="obsidian-dark"] .zen-ui-scope .border-slate-100 {
   border-color: rgba(148, 163, 184, 0.2);
 }
 
 [data-zen-theme="obsidian-dark"] .zen-ui-scope .hover\:bg-slate-50:hover,
+[data-zen-theme="obsidian-dark"] .zen-ui-scope .hover\:bg-slate-100:hover,
 [data-zen-theme="obsidian-dark"] .zen-ui-scope .hover\:bg-white:hover,
 [data-zen-theme="obsidian-dark"] .zen-ui-scope .hover\:bg-white\/90:hover,
 [data-zen-theme="obsidian-dark"] .zen-ui-scope .hover\:bg-white\/80:hover,
@@ -266,12 +283,36 @@
   border: 1px solid rgba(148, 163, 184, 0.28);
 }
 
+.prescribe-logo-navy-stroke {
+  stroke: #0D2846;
+}
+
+.prescribe-logo-glass-shine {
+  fill: #FCFCFC;
+}
+
+.prescribe-logo-cross-fill {
+  fill: var(--zen-bg-mid, #f0fdf9);
+}
+
 [data-zen-theme="obsidian-dark"] .prescribe-logo-navy {
   fill: #e2e8f0;
 }
 
+[data-zen-theme="obsidian-dark"] .prescribe-logo-navy-stroke {
+  stroke: #e2e8f0;
+}
+
 [data-zen-theme="obsidian-dark"] .prescribe-logo-white {
   fill: #1e293b;
+}
+
+[data-zen-theme="obsidian-dark"] .prescribe-logo-glass-shine {
+  fill: #FCFCFC;
+}
+
+[data-zen-theme="obsidian-dark"] .prescribe-logo-cross-fill {
+  fill: var(--zen-bg-mid, #0f172a);
 }
 
 /* ==========================================================================
@@ -292,7 +333,11 @@
 }
 
 .splash-wave {
-  animation: splashWaveSlosh 2.45s ease-in-out 0.72s both;
+  animation: splashWaveRise 2.2s cubic-bezier(0.22, 1, 0.36, 1) 0.72s both;
+}
+
+.splash-wave-idle {
+  animation: splashWaveRoll 5.4s ease-in-out 0.72s infinite;
 }
 
 .splash-capsule {
@@ -318,15 +363,19 @@
 }
 
 @keyframes splashGlassFade {
-  0% { opacity: 0; transform: scale(0.88); }
-  100% { opacity: 1; transform: scale(1); }
+  0% { opacity: 0; }
+  100% { opacity: 1; }
 }
 
-@keyframes splashWaveSlosh {
-  0% { opacity: 0; transform: translateY(120px) rotate(-6deg); }
-  40% { opacity: 1; transform: translateY(-12px) rotate(4deg); }
-  70% { transform: translateY(6px) rotate(-2deg); }
-  100% { opacity: 1; transform: translateY(0) rotate(0deg); }
+@keyframes splashWaveRise {
+  0% { opacity: 0; transform: translateY(760px); }
+  18% { opacity: 1; }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes splashWaveRoll {
+  0%, 100% { transform: translate(-85px, 3px) rotate(-2.2deg); }
+  50% { transform: translate(85px, -5px) rotate(2.2deg); }
 }
 
 @keyframes splashCapsuleDrop {

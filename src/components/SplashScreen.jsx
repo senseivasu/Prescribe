@@ -64,6 +64,7 @@ export function SplashScreen({ onComplete }) {
           partClasses={{
             glass: 'splash-logo-part splash-glass',
             wave: 'splash-logo-part splash-wave',
+            waveIdle: 'splash-logo-part splash-wave-idle',
             capsule: 'splash-logo-part splash-capsule',
             cross: 'splash-logo-part splash-cross',
           }}

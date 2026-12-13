@@ -41,4 +41,12 @@ describe('diagnosticCatalog', () => {
     expect(resolveDiagnosisCode(mdd, ['Moderate', 'With Anxious Distress'])).toBe('F32.1');
     expect(resolveDiagnosisCode(mdd, ['With Psychotic Features'])).toBe('F32.3');
   });
+
+  it('includes Paranoid Schizophrenia, Catatonic Schizophrenia, and Catatonia across systems', () => {
+    for (const sys of ['dsm5tr', 'icd10cm', 'icd11']) {
+      expect(searchDiagnoses(sys, 'Paranoid Schizophrenia').items.length).toBeGreaterThan(0);
+      expect(searchDiagnoses(sys, 'Catatonic Schizophrenia').items.length).toBeGreaterThan(0);
+      expect(searchDiagnoses(sys, 'Catatonia').items.length).toBeGreaterThan(0);
+    }
+  });
 });

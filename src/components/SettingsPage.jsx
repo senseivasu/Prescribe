@@ -16,6 +16,7 @@ import {
 import { exportAllData, importAllData } from '../db/database.js';
 import { DIAGNOSTIC_SYSTEMS } from '../data/diagnosticCatalog.js';
 import { ConfirmDialog } from './ConfirmDialog.jsx';
+import { ChangelogCard } from './ChangelogCard.jsx';
 
 function parseSingleTime24(raw, fallback) {
   if (!raw) return fallback;
@@ -768,6 +769,8 @@ export function SettingsPage({
           )}
         </div>
       </section>
+
+      <ChangelogCard />
 
       <ConfirmDialog
         open={Boolean(deleteDrugTarget)}

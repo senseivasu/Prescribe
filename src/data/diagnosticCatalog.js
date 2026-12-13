@@ -1,7 +1,7 @@
 /**
  * Structured Psychiatric Diagnostic Catalogs
  * Supports DSM-5-TR (with ICD-10-CM codes), ICD-10-CM (Chapter V F01–F99),
- * and ICD-11 (Chapter 06 6A00–6E8Z).
+ * and ICD-11 (Chapter 06 6A00–6E8Z & Chapter 07 Sleep-Wake).
  */
 
 export const DIAGNOSTIC_SYSTEMS = [
@@ -71,6 +71,7 @@ const MDD_SINGLE_SPECIFIERS = [
       { label: 'With Peripartum Onset' },
       { label: 'With Seasonal Pattern' },
       { label: 'With Mixed Features' },
+      { label: 'With Catatonia' },
     ],
   },
 ];
@@ -99,6 +100,7 @@ const MDD_RECURRENT_SPECIFIERS = [
       { label: 'With Peripartum Onset' },
       { label: 'With Seasonal Pattern' },
       { label: 'With Mixed Features' },
+      { label: 'With Catatonia' },
     ],
   },
 ];
@@ -129,6 +131,7 @@ const BIPOLAR_1_SPECIFIERS = [
       { label: 'With Mixed Features' },
       { label: 'With Rapid Cycling' },
       { label: 'With Anxious Distress' },
+      { label: 'With Catatonia' },
     ],
   },
 ];
@@ -160,6 +163,18 @@ const ADHD_SPECIFIERS = [
 
 const SCHIZOPHRENIA_COURSE = [
   {
+    key: 'subtype',
+    label: 'Clinical Presentation / Subtype',
+    options: [
+      { label: 'Paranoid Type', codeOverride: 'F20.0' },
+      { label: 'Disorganized / Hebephrenic Type', codeOverride: 'F20.1' },
+      { label: 'Catatonic Type', codeOverride: 'F20.2' },
+      { label: 'Undifferentiated Type', codeOverride: 'F20.3' },
+      { label: 'Residual Type', codeOverride: 'F20.5' },
+      { label: 'With Catatonia' },
+    ],
+  },
+  {
     key: 'course',
     label: 'Course',
     options: [
@@ -175,7 +190,7 @@ const SCHIZOPHRENIA_COURSE = [
 ];
 
 /**
- * DSM-5-TR Catalog (all major chapters)
+ * DSM-5-TR Catalog (all major chapters & disorders)
  */
 export const DSM5TR_DIAGNOSES = [
   // 1. Neurodevelopmental Disorders
@@ -206,6 +221,38 @@ export const DSM5TR_DIAGNOSES = [
     name: 'Global Developmental Delay',
     chapter: 'Neurodevelopmental Disorders',
     aliases: ['GDD', 'developmental delay'],
+  },
+  {
+    id: 'dsm5tr-language',
+    system: 'dsm5tr',
+    code: 'F80.2',
+    name: 'Language Disorder',
+    chapter: 'Neurodevelopmental Disorders',
+    aliases: ['expressive language', 'receptive language'],
+  },
+  {
+    id: 'dsm5tr-speech-sound',
+    system: 'dsm5tr',
+    code: 'F80.0',
+    name: 'Speech Sound Disorder',
+    chapter: 'Neurodevelopmental Disorders',
+    aliases: ['phonological disorder'],
+  },
+  {
+    id: 'dsm5tr-stuttering',
+    system: 'dsm5tr',
+    code: 'F80.81',
+    name: 'Childhood-Onset Fluency Disorder (Stuttering)',
+    chapter: 'Neurodevelopmental Disorders',
+    aliases: ['stuttering', 'stammering'],
+  },
+  {
+    id: 'dsm5tr-social-comm',
+    system: 'dsm5tr',
+    code: 'F80.89',
+    name: 'Social (Pragmatic) Communication Disorder',
+    chapter: 'Neurodevelopmental Disorders',
+    aliases: ['SCD', 'pragmatic communication'],
   },
   {
     id: 'dsm5tr-asd',
@@ -256,6 +303,22 @@ export const DSM5TR_DIAGNOSES = [
     ],
   },
   {
+    id: 'dsm5tr-dcd',
+    system: 'dsm5tr',
+    code: 'F82',
+    name: 'Developmental Coordination Disorder',
+    chapter: 'Neurodevelopmental Disorders',
+    aliases: ['DCD', 'dyspraxia'],
+  },
+  {
+    id: 'dsm5tr-stereotypic',
+    system: 'dsm5tr',
+    code: 'F98.4',
+    name: 'Stereotypic Movement Disorder',
+    chapter: 'Neurodevelopmental Disorders',
+    aliases: ['stereotypic movement'],
+  },
+  {
     id: 'dsm5tr-tourette',
     system: 'dsm5tr',
     code: 'F95.2',
@@ -279,22 +342,6 @@ export const DSM5TR_DIAGNOSES = [
     chapter: 'Neurodevelopmental Disorders',
     aliases: ['transient tic'],
   },
-  {
-    id: 'dsm5tr-speech-sound',
-    system: 'dsm5tr',
-    code: 'F80.0',
-    name: 'Speech Sound Disorder',
-    chapter: 'Neurodevelopmental Disorders',
-    aliases: ['phonological disorder'],
-  },
-  {
-    id: 'dsm5tr-stuttering',
-    system: 'dsm5tr',
-    code: 'F80.81',
-    name: 'Childhood-Onset Fluency Disorder (Stuttering)',
-    chapter: 'Neurodevelopmental Disorders',
-    aliases: ['stuttering', 'stammering'],
-  },
 
   // 2. Schizophrenia Spectrum and Other Psychotic Disorders
   {
@@ -303,8 +350,40 @@ export const DSM5TR_DIAGNOSES = [
     code: 'F20.9',
     name: 'Schizophrenia',
     chapter: 'Schizophrenia Spectrum & Psychotic Disorders',
-    aliases: ['SCZ', 'psychosis', 'paranoid schizophrenia'],
+    aliases: [
+      'SCZ',
+      'psychosis',
+      'paranoid schizophrenia',
+      'catatonic schizophrenia',
+      'hebephrenic schizophrenia',
+      'disorganized schizophrenia',
+      'residual schizophrenia',
+    ],
     specifierGroups: SCHIZOPHRENIA_COURSE,
+  },
+  {
+    id: 'dsm5tr-paranoid-schizophrenia',
+    system: 'dsm5tr',
+    code: 'F20.0',
+    name: 'Paranoid Schizophrenia',
+    chapter: 'Schizophrenia Spectrum & Psychotic Disorders',
+    aliases: ['SCZ', 'paranoid psychosis', 'schizophrenia paranoid'],
+  },
+  {
+    id: 'dsm5tr-catatonic-schizophrenia',
+    system: 'dsm5tr',
+    code: 'F20.2',
+    name: 'Catatonic Schizophrenia',
+    chapter: 'Schizophrenia Spectrum & Psychotic Disorders',
+    aliases: ['SCZ', 'catatonia', 'schizophrenia catatonic'],
+  },
+  {
+    id: 'dsm5tr-disorganized-schizophrenia',
+    system: 'dsm5tr',
+    code: 'F20.1',
+    name: 'Disorganized (Hebephrenic) Schizophrenia',
+    chapter: 'Schizophrenia Spectrum & Psychotic Disorders',
+    aliases: ['hebephrenia', 'hebephrenic schizophrenia'],
   },
   {
     id: 'dsm5tr-schizoaffective',
@@ -322,6 +401,12 @@ export const DSM5TR_DIAGNOSES = [
           { label: 'Depressive Type', codeOverride: 'F25.1' },
         ],
       },
+      {
+        key: 'features',
+        label: 'Course / Specifier',
+        multi: true,
+        options: [{ label: 'With Catatonia' }],
+      },
     ],
   },
   {
@@ -336,13 +421,19 @@ export const DSM5TR_DIAGNOSES = [
         key: 'subtype',
         label: 'Type',
         options: [
-          { label: 'Persecutory Type' },
-          { label: 'Jealous Type' },
-          { label: 'Grandiose Type' },
           { label: 'Erotomanic Type' },
+          { label: 'Grandiose Type' },
+          { label: 'Jealous Type' },
+          { label: 'Persecutory Type' },
           { label: 'Somatic Type' },
           { label: 'Mixed Type' },
+          { label: 'Unspecified Type' },
         ],
+      },
+      {
+        key: 'content',
+        label: 'Content Specifier',
+        options: [{ label: 'With Bizarre Content' }],
       },
     ],
   },
@@ -353,6 +444,22 @@ export const DSM5TR_DIAGNOSES = [
     name: 'Brief Psychotic Disorder',
     chapter: 'Schizophrenia Spectrum & Psychotic Disorders',
     aliases: ['ATPD', 'acute and transient psychotic disorder', 'brief psychosis'],
+    specifierGroups: [
+      {
+        key: 'stressor',
+        label: 'Stressor / Onset',
+        options: [
+          { label: 'With Marked Stressor(s)' },
+          { label: 'Without Marked Stressor(s)' },
+          { label: 'With Postpartum Onset' },
+        ],
+      },
+      {
+        key: 'features',
+        label: 'Additional Specifier',
+        options: [{ label: 'With Catatonia' }],
+      },
+    ],
   },
   {
     id: 'dsm5tr-schizophreniform',
@@ -371,12 +478,52 @@ export const DSM5TR_DIAGNOSES = [
     aliases: ['STPD', 'schizotypal'],
   },
   {
+    id: 'dsm5tr-substance-psychotic',
+    system: 'dsm5tr',
+    code: 'F19.959',
+    name: 'Substance/Medication-Induced Psychotic Disorder',
+    chapter: 'Schizophrenia Spectrum & Psychotic Disorders',
+    aliases: ['drug-induced psychosis', 'SIPD'],
+  },
+  {
+    id: 'dsm5tr-psychotic-amc',
+    system: 'dsm5tr',
+    code: 'F06.2',
+    name: 'Psychotic Disorder Due to Another Medical Condition',
+    chapter: 'Schizophrenia Spectrum & Psychotic Disorders',
+    aliases: ['organic psychosis', 'secondary psychosis'],
+  },
+  {
     id: 'dsm5tr-catatonia',
     system: 'dsm5tr',
     code: 'F06.1',
     name: 'Catatonia Associated with Another Mental Disorder',
     chapter: 'Schizophrenia Spectrum & Psychotic Disorders',
+    aliases: ['catatonia', 'catatonic stupor'],
+  },
+  {
+    id: 'dsm5tr-catatonia-amc',
+    system: 'dsm5tr',
+    code: 'F06.1',
+    name: 'Catatonic Disorder Due to Another Medical Condition',
+    chapter: 'Schizophrenia Spectrum & Psychotic Disorders',
+    aliases: ['catatonia', 'organic catatonia'],
+  },
+  {
+    id: 'dsm5tr-catatonia-unspecified',
+    system: 'dsm5tr',
+    code: 'F06.1',
+    name: 'Unspecified Catatonia',
+    chapter: 'Schizophrenia Spectrum & Psychotic Disorders',
     aliases: ['catatonia'],
+  },
+  {
+    id: 'dsm5tr-other-psychotic',
+    system: 'dsm5tr',
+    code: 'F28',
+    name: 'Other Specified Schizophrenia Spectrum and Other Psychotic Disorder',
+    chapter: 'Schizophrenia Spectrum & Psychotic Disorders',
+    aliases: ['psychosis NOS', 'unspecified psychosis'],
   },
 
   // 3. Bipolar and Related Disorders
@@ -407,6 +554,18 @@ export const DSM5TR_DIAGNOSES = [
           { label: 'In Full Remission' },
         ],
       },
+      {
+        key: 'features',
+        label: 'Course Specifiers',
+        multi: true,
+        options: [
+          { label: 'With Anxious Distress' },
+          { label: 'With Mixed Features' },
+          { label: 'With Rapid Cycling' },
+          { label: 'With Peripartum Onset' },
+          { label: 'With Seasonal Pattern' },
+        ],
+      },
     ],
   },
   {
@@ -416,6 +575,22 @@ export const DSM5TR_DIAGNOSES = [
     name: 'Cyclothymic Disorder',
     chapter: 'Bipolar and Related Disorders',
     aliases: ['cyclothymia'],
+  },
+  {
+    id: 'dsm5tr-substance-bipolar',
+    system: 'dsm5tr',
+    code: 'F19.94',
+    name: 'Substance/Medication-Induced Bipolar and Related Disorder',
+    chapter: 'Bipolar and Related Disorders',
+    aliases: ['drug-induced mania', 'steroid mania'],
+  },
+  {
+    id: 'dsm5tr-bipolar-amc',
+    system: 'dsm5tr',
+    code: 'F06.33',
+    name: 'Bipolar and Related Disorder Due to Another Medical Condition',
+    chapter: 'Bipolar and Related Disorders',
+    aliases: ['organic mania'],
   },
 
   // 4. Depressive Disorders
@@ -462,6 +637,22 @@ export const DSM5TR_DIAGNOSES = [
     chapter: 'Depressive Disorders',
     aliases: ['DMDD'],
   },
+  {
+    id: 'dsm5tr-substance-depressive',
+    system: 'dsm5tr',
+    code: 'F19.94',
+    name: 'Substance/Medication-Induced Depressive Disorder',
+    chapter: 'Depressive Disorders',
+    aliases: ['drug-induced depression'],
+  },
+  {
+    id: 'dsm5tr-depressive-amc',
+    system: 'dsm5tr',
+    code: 'F06.31',
+    name: 'Depressive Disorder Due to Another Medical Condition',
+    chapter: 'Depressive Disorders',
+    aliases: ['organic depression'],
+  },
 
   // 5. Anxiety Disorders
   {
@@ -495,6 +686,13 @@ export const DSM5TR_DIAGNOSES = [
     name: 'Social Anxiety Disorder (Social Phobia)',
     chapter: 'Anxiety Disorders',
     aliases: ['SAD', 'social phobia', 'social anxiety'],
+    specifierGroups: [
+      {
+        key: 'subtype',
+        label: 'Specifier',
+        options: [{ label: 'Performance Only' }],
+      },
+    ],
   },
   {
     id: 'dsm5tr-specific-phobia',
@@ -502,7 +700,20 @@ export const DSM5TR_DIAGNOSES = [
     code: 'F40.298',
     name: 'Specific Phobia',
     chapter: 'Anxiety Disorders',
-    aliases: ['phobia', 'claustrophobia', 'acrophobia'],
+    aliases: ['phobia', 'claustrophobia', 'acrophobia', 'needle phobia'],
+    specifierGroups: [
+      {
+        key: 'subtype',
+        label: 'Phobia Type',
+        options: [
+          { label: 'Animal', codeOverride: 'F40.218' },
+          { label: 'Natural Environment', codeOverride: 'F40.228' },
+          { label: 'Blood-Injection-Injury', codeOverride: 'F40.230' },
+          { label: 'Situational', codeOverride: 'F40.248' },
+          { label: 'Other', codeOverride: 'F40.298' },
+        ],
+      },
+    ],
   },
   {
     id: 'dsm5tr-separation-anxiety',
@@ -519,6 +730,14 @@ export const DSM5TR_DIAGNOSES = [
     name: 'Selective Mutism',
     chapter: 'Anxiety Disorders',
     aliases: ['mutism'],
+  },
+  {
+    id: 'dsm5tr-anxiety-amc',
+    system: 'dsm5tr',
+    code: 'F06.4',
+    name: 'Anxiety Disorder Due to Another Medical Condition',
+    chapter: 'Anxiety Disorders',
+    aliases: ['organic anxiety'],
   },
 
   // 6. Obsessive-Compulsive and Related Disorders
@@ -539,6 +758,11 @@ export const DSM5TR_DIAGNOSES = [
           { label: 'With Absent Insight / Delusional Beliefs' },
         ],
       },
+      {
+        key: 'tic',
+        label: 'Additional Specifier',
+        options: [{ label: 'Tic-Related' }],
+      },
     ],
   },
   {
@@ -548,6 +772,22 @@ export const DSM5TR_DIAGNOSES = [
     name: 'Body Dysmorphic Disorder',
     chapter: 'Obsessive-Compulsive & Related Disorders',
     aliases: ['BDD', 'dysmorphophobia'],
+    specifierGroups: [
+      {
+        key: 'insight',
+        label: 'Insight',
+        options: [
+          { label: 'With Good or Fair Insight' },
+          { label: 'With Poor Insight' },
+          { label: 'With Absent Insight / Delusional Beliefs' },
+        ],
+      },
+      {
+        key: 'muscle',
+        label: 'Subtype',
+        options: [{ label: 'With Muscle Dysmorphia' }],
+      },
+    ],
   },
   {
     id: 'dsm5tr-hoarding',
@@ -556,6 +796,22 @@ export const DSM5TR_DIAGNOSES = [
     name: 'Hoarding Disorder',
     chapter: 'Obsessive-Compulsive & Related Disorders',
     aliases: ['hoarding'],
+    specifierGroups: [
+      {
+        key: 'insight',
+        label: 'Insight',
+        options: [
+          { label: 'With Good or Fair Insight' },
+          { label: 'With Poor Insight' },
+          { label: 'With Absent Insight / Delusional Beliefs' },
+        ],
+      },
+      {
+        key: 'acquisition',
+        label: 'Additional Specifier',
+        options: [{ label: 'With Excessive Acquisition' }],
+      },
+    ],
   },
   {
     id: 'dsm5tr-trichotillomania',
@@ -582,6 +838,18 @@ export const DSM5TR_DIAGNOSES = [
     name: 'Posttraumatic Stress Disorder',
     chapter: 'Trauma- and Stressor-Related Disorders',
     aliases: ['PTSD', 'trauma'],
+    specifierGroups: [
+      {
+        key: 'features',
+        label: 'Subtypes & Specifiers',
+        multi: true,
+        options: [
+          { label: 'With Dissociative Symptoms' },
+          { label: 'With Delayed Expression' },
+          { label: 'Preschool Subtype (≤6 Years)' },
+        ],
+      },
+    ],
   },
   {
     id: 'dsm5tr-asd-trauma',
@@ -607,7 +875,13 @@ export const DSM5TR_DIAGNOSES = [
           { label: 'With Anxiety', codeOverride: 'F43.22' },
           { label: 'With Mixed Anxiety and Depressed Mood', codeOverride: 'F43.23' },
           { label: 'With Disturbance of Conduct', codeOverride: 'F43.24' },
+          { label: 'With Mixed Disturbance of Emotions and Conduct', codeOverride: 'F43.25' },
         ],
+      },
+      {
+        key: 'duration',
+        label: 'Duration',
+        options: [{ label: 'Acute' }, { label: 'Persistent (Chronic)' }],
       },
     ],
   },
@@ -618,6 +892,22 @@ export const DSM5TR_DIAGNOSES = [
     name: 'Prolonged Grief Disorder',
     chapter: 'Trauma- and Stressor-Related Disorders',
     aliases: ['PGD', 'complicated grief', 'bereavement'],
+  },
+  {
+    id: 'dsm5tr-rad',
+    system: 'dsm5tr',
+    code: 'F94.1',
+    name: 'Reactive Attachment Disorder',
+    chapter: 'Trauma- and Stressor-Related Disorders',
+    aliases: ['RAD'],
+  },
+  {
+    id: 'dsm5tr-dsed',
+    system: 'dsm5tr',
+    code: 'F94.2',
+    name: 'Disinhibited Social Engagement Disorder',
+    chapter: 'Trauma- and Stressor-Related Disorders',
+    aliases: ['DSED'],
   },
 
   // 8. Dissociative Disorders
@@ -636,6 +926,13 @@ export const DSM5TR_DIAGNOSES = [
     name: 'Dissociative Amnesia',
     chapter: 'Dissociative Disorders',
     aliases: ['amnesia', 'dissociative fugue'],
+    specifierGroups: [
+      {
+        key: 'subtype',
+        label: 'Subtype',
+        options: [{ label: 'With Dissociative Fugue', codeOverride: 'F44.1' }],
+      },
+    ],
   },
   {
     id: 'dsm5tr-dpdr',
@@ -654,7 +951,15 @@ export const DSM5TR_DIAGNOSES = [
     name: 'Somatic Symptom Disorder',
     chapter: 'Somatic Symptom & Related Disorders',
     aliases: ['SSD', 'somatoform', 'somatization'],
-    specifierGroups: SEVERITY_GENERAL,
+    specifierGroups: [
+      ...SEVERITY_GENERAL,
+      {
+        key: 'features',
+        label: 'Specifiers',
+        multi: true,
+        options: [{ label: 'With Predominant Pain' }, { label: 'Persistent' }],
+      },
+    ],
   },
   {
     id: 'dsm5tr-illness-anxiety',
@@ -663,6 +968,13 @@ export const DSM5TR_DIAGNOSES = [
     name: 'Illness Anxiety Disorder',
     chapter: 'Somatic Symptom & Related Disorders',
     aliases: ['IAD', 'hypochondriasis', 'health anxiety'],
+    specifierGroups: [
+      {
+        key: 'subtype',
+        label: 'Subtype',
+        options: [{ label: 'Care-Seeking Type' }, { label: 'Care-Avoidant Type' }],
+      },
+    ],
   },
   {
     id: 'dsm5tr-fnd',
@@ -671,6 +983,27 @@ export const DSM5TR_DIAGNOSES = [
     name: 'Functional Neurological Symptom Disorder (Conversion Disorder)',
     chapter: 'Somatic Symptom & Related Disorders',
     aliases: ['FND', 'conversion disorder', 'pseudoseizure', 'PNES'],
+    specifierGroups: [
+      {
+        key: 'symptom',
+        label: 'Symptom Type',
+        options: [
+          { label: 'With Weakness or Paralysis', codeOverride: 'F44.4' },
+          { label: 'With Abnormal Movement', codeOverride: 'F44.4' },
+          { label: 'With Swallowing Symptoms', codeOverride: 'F44.4' },
+          { label: 'With Speech Symptom', codeOverride: 'F44.4' },
+          { label: 'With Attacks or Seizures', codeOverride: 'F44.5' },
+          { label: 'With Anesthesia or Sensory Loss', codeOverride: 'F44.6' },
+          { label: 'With Special Sensory Symptom', codeOverride: 'F44.6' },
+          { label: 'With Mixed Symptoms', codeOverride: 'F44.7' },
+        ],
+      },
+      {
+        key: 'course',
+        label: 'Course',
+        options: [{ label: 'Acute Episode' }, { label: 'Persistent' }],
+      },
+    ],
   },
   {
     id: 'dsm5tr-factitious',
@@ -679,9 +1012,48 @@ export const DSM5TR_DIAGNOSES = [
     name: 'Factitious Disorder',
     chapter: 'Somatic Symptom & Related Disorders',
     aliases: ['munchausen'],
+    specifierGroups: [
+      {
+        key: 'target',
+        label: 'Subtype',
+        options: [
+          { label: 'Imposed on Self', codeOverride: 'F68.10' },
+          { label: 'Imposed on Another', codeOverride: 'F68.A' },
+        ],
+      },
+      {
+        key: 'course',
+        label: 'Course',
+        options: [{ label: 'Single Episode' }, { label: 'Recurrent Episodes' }],
+      },
+    ],
   },
 
   // 10. Feeding and Eating Disorders
+  {
+    id: 'dsm5tr-pica',
+    system: 'dsm5tr',
+    code: 'F98.3',
+    name: 'Pica',
+    chapter: 'Feeding and Eating Disorders',
+    aliases: ['pica'],
+  },
+  {
+    id: 'dsm5tr-rumination',
+    system: 'dsm5tr',
+    code: 'F98.21',
+    name: 'Rumination Disorder',
+    chapter: 'Feeding and Eating Disorders',
+    aliases: ['rumination'],
+  },
+  {
+    id: 'dsm5tr-arfid',
+    system: 'dsm5tr',
+    code: 'F50.82',
+    name: 'Avoidant/Restrictive Food Intake Disorder',
+    chapter: 'Feeding and Eating Disorders',
+    aliases: ['ARFID'],
+  },
   {
     id: 'dsm5tr-anorexia',
     system: 'dsm5tr',
@@ -719,14 +1091,6 @@ export const DSM5TR_DIAGNOSES = [
     aliases: ['BED', 'binge eating'],
     specifierGroups: SEVERITY_GENERAL,
   },
-  {
-    id: 'dsm5tr-arfid',
-    system: 'dsm5tr',
-    code: 'F50.82',
-    name: 'Avoidant/Restrictive Food Intake Disorder',
-    chapter: 'Feeding and Eating Disorders',
-    aliases: ['ARFID'],
-  },
 
   // 11. Elimination Disorders
   {
@@ -736,6 +1100,17 @@ export const DSM5TR_DIAGNOSES = [
     name: 'Enuresis',
     chapter: 'Elimination Disorders',
     aliases: ['bedwetting', 'nocturnal enuresis'],
+    specifierGroups: [
+      {
+        key: 'subtype',
+        label: 'Subtype',
+        options: [
+          { label: 'Nocturnal Only' },
+          { label: 'Diurnal Only' },
+          { label: 'Nocturnal and Diurnal' },
+        ],
+      },
+    ],
   },
   {
     id: 'dsm5tr-encopresis',
@@ -744,6 +1119,16 @@ export const DSM5TR_DIAGNOSES = [
     name: 'Encopresis',
     chapter: 'Elimination Disorders',
     aliases: ['encopresis'],
+    specifierGroups: [
+      {
+        key: 'subtype',
+        label: 'Subtype',
+        options: [
+          { label: 'With Constipation and Overflow Incontinence' },
+          { label: 'Without Constipation and Overflow Incontinence' },
+        ],
+      },
+    ],
   },
 
   // 12. Sleep-Wake Disorders
@@ -754,6 +1139,13 @@ export const DSM5TR_DIAGNOSES = [
     name: 'Insomnia Disorder',
     chapter: 'Sleep-Wake Disorders',
     aliases: ['insomnia', 'primary insomnia', 'sleeplessness'],
+    specifierGroups: [
+      {
+        key: 'course',
+        label: 'Course',
+        options: [{ label: 'Episodic' }, { label: 'Persistent' }, { label: 'Recurrent' }],
+      },
+    ],
   },
   {
     id: 'dsm5tr-hypersomnolence',
@@ -762,6 +1154,14 @@ export const DSM5TR_DIAGNOSES = [
     name: 'Hypersomnolence Disorder',
     chapter: 'Sleep-Wake Disorders',
     aliases: ['hypersomnia'],
+    specifierGroups: [
+      {
+        key: 'duration',
+        label: 'Duration',
+        options: [{ label: 'Acute' }, { label: 'Subacute' }, { label: 'Persistent' }],
+      },
+      ...SEVERITY_GENERAL,
+    ],
   },
   {
     id: 'dsm5tr-narcolepsy',
@@ -769,7 +1169,55 @@ export const DSM5TR_DIAGNOSES = [
     code: 'G47.419',
     name: 'Narcolepsy',
     chapter: 'Sleep-Wake Disorders',
-    aliases: ['narcolepsy'],
+    aliases: ['narcolepsy', 'cataplexy'],
+    specifierGroups: [
+      {
+        key: 'subtype',
+        label: 'Subtype',
+        options: [
+          { label: 'With Cataplexy (Type 1)', codeOverride: 'G47.411' },
+          { label: 'Without Cataplexy (Type 2)', codeOverride: 'G47.419' },
+        ],
+      },
+    ],
+  },
+  {
+    id: 'dsm5tr-osa',
+    system: 'dsm5tr',
+    code: 'G47.33',
+    name: 'Obstructive Sleep Apnea Hypopnea',
+    chapter: 'Sleep-Wake Disorders',
+    aliases: ['OSA', 'sleep apnea'],
+    specifierGroups: SEVERITY_GENERAL,
+  },
+  {
+    id: 'dsm5tr-circadian',
+    system: 'dsm5tr',
+    code: 'G47.20',
+    name: 'Circadian Rhythm Sleep-Wake Disorder',
+    chapter: 'Sleep-Wake Disorders',
+    aliases: ['CRSD', 'delayed sleep phase', 'shift work'],
+    specifierGroups: [
+      {
+        key: 'subtype',
+        label: 'Subtype',
+        options: [
+          { label: 'Delayed Sleep Phase Type', codeOverride: 'G47.21' },
+          { label: 'Advanced Sleep Phase Type', codeOverride: 'G47.22' },
+          { label: 'Irregular Sleep-Wake Type', codeOverride: 'G47.23' },
+          { label: 'Non-24-Hour Sleep-Wake Type', codeOverride: 'G47.24' },
+          { label: 'Shift Work Type', codeOverride: 'G47.26' },
+        ],
+      },
+    ],
+  },
+  {
+    id: 'dsm5tr-rem-behavior',
+    system: 'dsm5tr',
+    code: 'G47.52',
+    name: 'REM Sleep Behavior Disorder',
+    chapter: 'Sleep-Wake Disorders',
+    aliases: ['RBD'],
   },
   {
     id: 'dsm5tr-rls',
@@ -806,6 +1254,38 @@ export const DSM5TR_DIAGNOSES = [
     aliases: ['PE', 'PME', 'premature ejaculation'],
   },
   {
+    id: 'dsm5tr-delayed-ejaculation',
+    system: 'dsm5tr',
+    code: 'F52.32',
+    name: 'Delayed Ejaculation',
+    chapter: 'Sexual Dysfunctions',
+    aliases: ['DE'],
+  },
+  {
+    id: 'dsm5tr-male-hypoactive',
+    system: 'dsm5tr',
+    code: 'F52.0',
+    name: 'Male Hypoactive Sexual Desire Disorder',
+    chapter: 'Sexual Dysfunctions',
+    aliases: ['low libido', 'HSDD'],
+  },
+  {
+    id: 'dsm5tr-female-arousal',
+    system: 'dsm5tr',
+    code: 'F52.22',
+    name: 'Female Sexual Interest/Arousal Disorder',
+    chapter: 'Sexual Dysfunctions',
+    aliases: ['FSIAD', 'low libido'],
+  },
+  {
+    id: 'dsm5tr-genito-pelvic',
+    system: 'dsm5tr',
+    code: 'F52.6',
+    name: 'Genito-Pelvic Pain/Penetration Disorder',
+    chapter: 'Sexual Dysfunctions',
+    aliases: ['vaginismus', 'dyspareunia'],
+  },
+  {
     id: 'dsm5tr-gender-dysphoria',
     system: 'dsm5tr',
     code: 'F64.0',
@@ -839,7 +1319,39 @@ export const DSM5TR_DIAGNOSES = [
     name: 'Conduct Disorder',
     chapter: 'Disruptive & Conduct Disorders',
     aliases: ['CD'],
-    specifierGroups: SEVERITY_GENERAL,
+    specifierGroups: [
+      {
+        key: 'onset',
+        label: 'Onset Subtype',
+        options: [
+          { label: 'Childhood-Onset Type', codeOverride: 'F91.1' },
+          { label: 'Adolescent-Onset Type', codeOverride: 'F91.2' },
+          { label: 'Unspecified Onset', codeOverride: 'F91.9' },
+        ],
+      },
+      ...SEVERITY_GENERAL,
+      {
+        key: 'prosocial',
+        label: 'Additional Specifier',
+        options: [{ label: 'With Limited Prosocial Emotions' }],
+      },
+    ],
+  },
+  {
+    id: 'dsm5tr-pyromania',
+    system: 'dsm5tr',
+    code: 'F63.1',
+    name: 'Pyromania',
+    chapter: 'Disruptive & Conduct Disorders',
+    aliases: ['fire setting'],
+  },
+  {
+    id: 'dsm5tr-kleptomania',
+    system: 'dsm5tr',
+    code: 'F63.2',
+    name: 'Kleptomania',
+    chapter: 'Disruptive & Conduct Disorders',
+    aliases: ['stealing impulse'],
   },
 
   // 15. Substance-Related and Addictive Disorders
@@ -895,6 +1407,24 @@ export const DSM5TR_DIAGNOSES = [
     chapter: 'Substance-Related & Addictive Disorders',
     aliases: ['benzodiazepine dependence', 'BZD'],
     specifierGroups: SEVERITY_SUD('F13.10', 'F13.20'),
+  },
+  {
+    id: 'dsm5tr-inhalant',
+    system: 'dsm5tr',
+    code: 'F18.20',
+    name: 'Inhalant Use Disorder',
+    chapter: 'Substance-Related & Addictive Disorders',
+    aliases: ['inhalant', 'glue sniffing'],
+    specifierGroups: SEVERITY_SUD('F18.10', 'F18.20'),
+  },
+  {
+    id: 'dsm5tr-hallucinogen',
+    system: 'dsm5tr',
+    code: 'F16.20',
+    name: 'Other Hallucinogen Use Disorder',
+    chapter: 'Substance-Related & Addictive Disorders',
+    aliases: ['LSD', 'hallucinogen'],
+    specifierGroups: SEVERITY_SUD('F16.10', 'F16.20'),
   },
   {
     id: 'dsm5tr-tobacco',
@@ -963,12 +1493,20 @@ export const DSM5TR_DIAGNOSES = [
 
   // 17. Personality Disorders
   {
-    id: 'dsm5tr-bpd',
+    id: 'dsm5tr-paranoid-pd',
     system: 'dsm5tr',
-    code: 'F60.3',
-    name: 'Borderline Personality Disorder',
+    code: 'F60.0',
+    name: 'Paranoid Personality Disorder',
     chapter: 'Personality Disorders',
-    aliases: ['BPD', 'EUPD', 'emotionally unstable'],
+    aliases: ['PPD'],
+  },
+  {
+    id: 'dsm5tr-schizoid-pd',
+    system: 'dsm5tr',
+    code: 'F60.1',
+    name: 'Schizoid Personality Disorder',
+    chapter: 'Personality Disorders',
+    aliases: ['schizoid'],
   },
   {
     id: 'dsm5tr-aspd',
@@ -977,6 +1515,22 @@ export const DSM5TR_DIAGNOSES = [
     name: 'Antisocial Personality Disorder',
     chapter: 'Personality Disorders',
     aliases: ['ASPD', 'dissocial'],
+  },
+  {
+    id: 'dsm5tr-bpd',
+    system: 'dsm5tr',
+    code: 'F60.3',
+    name: 'Borderline Personality Disorder',
+    chapter: 'Personality Disorders',
+    aliases: ['BPD', 'EUPD', 'emotionally unstable'],
+  },
+  {
+    id: 'dsm5tr-histrionic-pd',
+    system: 'dsm5tr',
+    code: 'F60.4',
+    name: 'Histrionic Personality Disorder',
+    chapter: 'Personality Disorders',
+    aliases: ['HPD'],
   },
   {
     id: 'dsm5tr-npd',
@@ -995,30 +1549,6 @@ export const DSM5TR_DIAGNOSES = [
     aliases: ['AvPD'],
   },
   {
-    id: 'dsm5tr-ocpd',
-    system: 'dsm5tr',
-    code: 'F60.5',
-    name: 'Obsessive-Compulsive Personality Disorder',
-    chapter: 'Personality Disorders',
-    aliases: ['OCPD', 'anankastic'],
-  },
-  {
-    id: 'dsm5tr-paranoid-pd',
-    system: 'dsm5tr',
-    code: 'F60.0',
-    name: 'Paranoid Personality Disorder',
-    chapter: 'Personality Disorders',
-    aliases: ['PPD'],
-  },
-  {
-    id: 'dsm5tr-schizoid-pd',
-    system: 'dsm5tr',
-    code: 'F60.1',
-    name: 'Schizoid Personality Disorder',
-    chapter: 'Personality Disorders',
-    aliases: ['schizoid'],
-  },
-  {
     id: 'dsm5tr-dependent-pd',
     system: 'dsm5tr',
     code: 'F60.7',
@@ -1027,15 +1557,49 @@ export const DSM5TR_DIAGNOSES = [
     aliases: ['DPD'],
   },
   {
-    id: 'dsm5tr-histrionic-pd',
+    id: 'dsm5tr-ocpd',
     system: 'dsm5tr',
-    code: 'F60.4',
-    name: 'Histrionic Personality Disorder',
+    code: 'F60.5',
+    name: 'Obsessive-Compulsive Personality Disorder',
     chapter: 'Personality Disorders',
-    aliases: ['HPD'],
+    aliases: ['OCPD', 'anankastic'],
   },
 
-  // 18. Medication-Induced Movement Disorders & Other Conditions
+  // 18. Paraphilic Disorders
+  {
+    id: 'dsm5tr-voyeuristic',
+    system: 'dsm5tr',
+    code: 'F65.3',
+    name: 'Voyeuristic Disorder',
+    chapter: 'Paraphilic Disorders',
+    aliases: ['voyeurism'],
+  },
+  {
+    id: 'dsm5tr-exhibitionistic',
+    system: 'dsm5tr',
+    code: 'F65.2',
+    name: 'Exhibitionistic Disorder',
+    chapter: 'Paraphilic Disorders',
+    aliases: ['exhibitionism'],
+  },
+  {
+    id: 'dsm5tr-pedophilic',
+    system: 'dsm5tr',
+    code: 'F65.4',
+    name: 'Pedophilic Disorder',
+    chapter: 'Paraphilic Disorders',
+    aliases: ['pedophilia'],
+  },
+  {
+    id: 'dsm5tr-fetishistic',
+    system: 'dsm5tr',
+    code: 'F65.0',
+    name: 'Fetishistic Disorder',
+    chapter: 'Paraphilic Disorders',
+    aliases: ['fetishism'],
+  },
+
+  // 19. Medication-Induced Movement Disorders & Other Conditions
   {
     id: 'dsm5tr-td',
     system: 'dsm5tr',
@@ -1053,6 +1617,14 @@ export const DSM5TR_DIAGNOSES = [
     aliases: ['akathisia', 'EPS'],
   },
   {
+    id: 'dsm5tr-dystonia',
+    system: 'dsm5tr',
+    code: 'G24.02',
+    name: 'Medication-Induced Acute Dystonia',
+    chapter: 'Medication-Induced Movement Disorders',
+    aliases: ['dystonia', 'EPS', 'oculogyric crisis'],
+  },
+  {
     id: 'dsm5tr-nms',
     system: 'dsm5tr',
     code: 'G21.0',
@@ -1068,12 +1640,21 @@ export const DSM5TR_DIAGNOSES = [
     chapter: 'Medication-Induced Movement Disorders',
     aliases: ['EPS', 'drug-induced parkinsonism'],
   },
+  {
+    id: 'dsm5tr-antidepressant-discontinuation',
+    system: 'dsm5tr',
+    code: 'T43.205A',
+    name: 'Antidepressant Discontinuation Syndrome',
+    chapter: 'Medication-Induced Movement Disorders',
+    aliases: ['SSRI withdrawal', 'discontinuation syndrome'],
+  },
 ];
 
 /**
  * ICD-10-CM Chapter V (F01–F99)
  */
 export const ICD10CM_DIAGNOSES = [
+  // F01–F09 Organic, including symptomatic, mental disorders
   {
     id: 'icd10-f01',
     system: 'icd10cm',
@@ -1108,6 +1689,40 @@ export const ICD10CM_DIAGNOSES = [
     chapter: 'F01–F09 Organic / Neurocognitive',
     aliases: ['delirium'],
   },
+  {
+    id: 'icd10-f06-1',
+    system: 'icd10cm',
+    code: 'F06.1',
+    name: 'Catatonic disorder due to known physiological condition',
+    chapter: 'F01–F09 Organic / Neurocognitive',
+    aliases: ['catatonia', 'organic catatonia'],
+  },
+  {
+    id: 'icd10-f06-2',
+    system: 'icd10cm',
+    code: 'F06.2',
+    name: 'Psychotic disorder with delusions due to known physiological condition',
+    chapter: 'F01–F09 Organic / Neurocognitive',
+    aliases: ['organic psychosis'],
+  },
+  {
+    id: 'icd10-f06-3',
+    system: 'icd10cm',
+    code: 'F06.30',
+    name: 'Mood disorder due to known physiological condition',
+    chapter: 'F01–F09 Organic / Neurocognitive',
+    aliases: ['organic mood disorder'],
+  },
+  {
+    id: 'icd10-f06-4',
+    system: 'icd10cm',
+    code: 'F06.4',
+    name: 'Anxiety disorder due to known physiological condition',
+    chapter: 'F01–F09 Organic / Neurocognitive',
+    aliases: ['organic anxiety'],
+  },
+
+  // F10–F19 Substance Use Disorders
   {
     id: 'icd10-f10',
     system: 'icd10cm',
@@ -1153,12 +1768,62 @@ export const ICD10CM_DIAGNOSES = [
     specifierGroups: SEVERITY_SUD('F13.10', 'F13.20'),
   },
   {
+    id: 'icd10-f15',
+    system: 'icd10cm',
+    code: 'F15.20',
+    name: 'Other stimulant dependence, uncomplicated',
+    chapter: 'F10–F19 Substance Use Disorders',
+    aliases: ['amphetamine', 'stimulant'],
+  },
+  {
     id: 'icd10-f17',
     system: 'icd10cm',
     code: 'F17.200',
     name: 'Nicotine dependence, unspecified, uncomplicated',
     chapter: 'F10–F19 Substance Use Disorders',
     aliases: ['TUD', 'tobacco', 'smoking'],
+  },
+
+  // F20–F29 Schizophrenia, schizotypal, delusional, and other non-mood psychotic disorders
+  {
+    id: 'icd10-f20-0',
+    system: 'icd10cm',
+    code: 'F20.0',
+    name: 'Paranoid schizophrenia',
+    chapter: 'F20–F29 Schizophrenia & Psychotic',
+    aliases: ['SCZ', 'paranoid'],
+  },
+  {
+    id: 'icd10-f20-1',
+    system: 'icd10cm',
+    code: 'F20.1',
+    name: 'Disorganized (hebephrenic) schizophrenia',
+    chapter: 'F20–F29 Schizophrenia & Psychotic',
+    aliases: ['hebephrenia', 'hebephrenic schizophrenia'],
+  },
+  {
+    id: 'icd10-f20-2',
+    system: 'icd10cm',
+    code: 'F20.2',
+    name: 'Catatonic schizophrenia',
+    chapter: 'F20–F29 Schizophrenia & Psychotic',
+    aliases: ['catatonia', 'catatonic'],
+  },
+  {
+    id: 'icd10-f20-3',
+    system: 'icd10cm',
+    code: 'F20.3',
+    name: 'Undifferentiated schizophrenia',
+    chapter: 'F20–F29 Schizophrenia & Psychotic',
+    aliases: ['undifferentiated'],
+  },
+  {
+    id: 'icd10-f20-5',
+    system: 'icd10cm',
+    code: 'F20.5',
+    name: 'Residual schizophrenia',
+    chapter: 'F20–F29 Schizophrenia & Psychotic',
+    aliases: ['residual'],
   },
   {
     id: 'icd10-f20',
@@ -1167,19 +1832,14 @@ export const ICD10CM_DIAGNOSES = [
     name: 'Schizophrenia, unspecified',
     chapter: 'F20–F29 Schizophrenia & Psychotic',
     aliases: ['SCZ', 'schizophrenia'],
-    specifierGroups: [
-      {
-        key: 'subtype',
-        label: 'Subtype',
-        options: [
-          { label: 'Paranoid Schizophrenia', codeOverride: 'F20.0' },
-          { label: 'Disorganized Schizophrenia', codeOverride: 'F20.1' },
-          { label: 'Catatonic Schizophrenia', codeOverride: 'F20.2' },
-          { label: 'Undifferentiated Schizophrenia', codeOverride: 'F20.3' },
-          { label: 'Residual Schizophrenia', codeOverride: 'F20.5' },
-        ],
-      },
-    ],
+  },
+  {
+    id: 'icd10-f21',
+    system: 'icd10cm',
+    code: 'F21',
+    name: 'Schizotypal disorder',
+    chapter: 'F20–F29 Schizophrenia & Psychotic',
+    aliases: ['STPD', 'schizotypal'],
   },
   {
     id: 'icd10-f22',
@@ -1198,6 +1858,14 @@ export const ICD10CM_DIAGNOSES = [
     aliases: ['ATPD', 'acute transient psychotic disorder'],
   },
   {
+    id: 'icd10-f24',
+    system: 'icd10cm',
+    code: 'F24',
+    name: 'Shared psychotic disorder',
+    chapter: 'F20–F29 Schizophrenia & Psychotic',
+    aliases: ['folie a deux', 'induced delusional disorder'],
+  },
+  {
     id: 'icd10-f25',
     system: 'icd10cm',
     code: 'F25.9',
@@ -1214,6 +1882,16 @@ export const ICD10CM_DIAGNOSES = [
         ],
       },
     ],
+  },
+
+  // F30–F39 Mood [Affective] Disorders
+  {
+    id: 'icd10-f30',
+    system: 'icd10cm',
+    code: 'F30.9',
+    name: 'Manic episode, unspecified',
+    chapter: 'F30–F39 Mood [Affective] Disorders',
+    aliases: ['mania', 'manic episode'],
   },
   {
     id: 'icd10-f31',
@@ -1243,12 +1921,30 @@ export const ICD10CM_DIAGNOSES = [
     specifierGroups: MDD_RECURRENT_SPECIFIERS,
   },
   {
+    id: 'icd10-f34-0',
+    system: 'icd10cm',
+    code: 'F34.0',
+    name: 'Cyclothymic disorder',
+    chapter: 'F30–F39 Mood [Affective] Disorders',
+    aliases: ['cyclothymia'],
+  },
+  {
     id: 'icd10-f34-1',
     system: 'icd10cm',
     code: 'F34.1',
     name: 'Dysthymic disorder',
     chapter: 'F30–F39 Mood [Affective] Disorders',
     aliases: ['PDD', 'dysthymia'],
+  },
+
+  // F40–F48 Anxiety, Dissociative, Stress-Related & Somatoform
+  {
+    id: 'icd10-f40-00',
+    system: 'icd10cm',
+    code: 'F40.00',
+    name: 'Agoraphobia, unspecified',
+    chapter: 'F40–F48 Anxiety, Stress & Somatoform',
+    aliases: ['agoraphobia'],
   },
   {
     id: 'icd10-f40-10',
@@ -1283,6 +1979,14 @@ export const ICD10CM_DIAGNOSES = [
     aliases: ['OCD'],
   },
   {
+    id: 'icd10-f43-0',
+    system: 'icd10cm',
+    code: 'F43.0',
+    name: 'Acute stress reaction',
+    chapter: 'F40–F48 Anxiety, Stress & Somatoform',
+    aliases: ['acute stress'],
+  },
+  {
     id: 'icd10-f43-10',
     system: 'icd10cm',
     code: 'F43.10',
@@ -1299,12 +2003,28 @@ export const ICD10CM_DIAGNOSES = [
     aliases: ['adjustment disorder'],
   },
   {
+    id: 'icd10-f44-0',
+    system: 'icd10cm',
+    code: 'F44.0',
+    name: 'Dissociative amnesia',
+    chapter: 'F40–F48 Anxiety, Stress & Somatoform',
+    aliases: ['amnesia'],
+  },
+  {
     id: 'icd10-f44-4',
     system: 'icd10cm',
     code: 'F44.4',
     name: 'Conversion disorder with motor symptom or deficit',
     chapter: 'F40–F48 Anxiety, Stress & Somatoform',
     aliases: ['FND', 'conversion'],
+  },
+  {
+    id: 'icd10-f44-81',
+    system: 'icd10cm',
+    code: 'F44.81',
+    name: 'Dissociative identity disorder',
+    chapter: 'F40–F48 Anxiety, Stress & Somatoform',
+    aliases: ['DID'],
   },
   {
     id: 'icd10-f45-1',
@@ -1314,6 +2034,24 @@ export const ICD10CM_DIAGNOSES = [
     chapter: 'F40–F48 Anxiety, Stress & Somatoform',
     aliases: ['SSD', 'somatoform'],
   },
+  {
+    id: 'icd10-f45-21',
+    system: 'icd10cm',
+    code: 'F45.21',
+    name: 'Hypochondriasis',
+    chapter: 'F40–F48 Anxiety, Stress & Somatoform',
+    aliases: ['illness anxiety', 'hypochondria'],
+  },
+  {
+    id: 'icd10-f48-1',
+    system: 'icd10cm',
+    code: 'F48.1',
+    name: 'Depersonalization-derealization syndrome',
+    chapter: 'F40–F48 Anxiety, Stress & Somatoform',
+    aliases: ['DPDR'],
+  },
+
+  // F50–F59 Eating, Sleep & Sexual
   {
     id: 'icd10-f50-00',
     system: 'icd10cm',
@@ -1339,12 +2077,88 @@ export const ICD10CM_DIAGNOSES = [
     aliases: ['insomnia'],
   },
   {
+    id: 'icd10-f52-21',
+    system: 'icd10cm',
+    code: 'F52.21',
+    name: 'Male erectile disorder',
+    chapter: 'F50–F59 Eating, Sleep & Sexual',
+    aliases: ['ED'],
+  },
+  {
+    id: 'icd10-f52-4',
+    system: 'icd10cm',
+    code: 'F52.4',
+    name: 'Premature ejaculation',
+    chapter: 'F50–F59 Eating, Sleep & Sexual',
+    aliases: ['PE', 'PME'],
+  },
+
+  // F60–F69 Personality & Impulse Disorders
+  {
+    id: 'icd10-f60-0',
+    system: 'icd10cm',
+    code: 'F60.0',
+    name: 'Paranoid personality disorder',
+    chapter: 'F60–F69 Personality & Impulse Disorders',
+    aliases: ['PPD'],
+  },
+  {
+    id: 'icd10-f60-1',
+    system: 'icd10cm',
+    code: 'F60.1',
+    name: 'Schizoid personality disorder',
+    chapter: 'F60–F69 Personality & Impulse Disorders',
+    aliases: ['schizoid'],
+  },
+  {
+    id: 'icd10-f60-2',
+    system: 'icd10cm',
+    code: 'F60.2',
+    name: 'Antisocial personality disorder',
+    chapter: 'F60–F69 Personality & Impulse Disorders',
+    aliases: ['ASPD'],
+  },
+  {
     id: 'icd10-f60-3',
     system: 'icd10cm',
     code: 'F60.3',
     name: 'Borderline personality disorder',
     chapter: 'F60–F69 Personality & Impulse Disorders',
     aliases: ['BPD', 'EUPD'],
+  },
+  {
+    id: 'icd10-f60-5',
+    system: 'icd10cm',
+    code: 'F60.5',
+    name: 'Obsessive-compulsive personality disorder',
+    chapter: 'F60–F69 Personality & Impulse Disorders',
+    aliases: ['OCPD'],
+  },
+  {
+    id: 'icd10-f63-0',
+    system: 'icd10cm',
+    code: 'F63.0',
+    name: 'Pathological gambling',
+    chapter: 'F60–F69 Personality & Impulse Disorders',
+    aliases: ['gambling disorder'],
+  },
+  {
+    id: 'icd10-f63-3',
+    system: 'icd10cm',
+    code: 'F63.3',
+    name: 'Trichotillomania',
+    chapter: 'F60–F69 Personality & Impulse Disorders',
+    aliases: ['TTM', 'hair pulling'],
+  },
+
+  // F70–F98 Developmental & Behavioral
+  {
+    id: 'icd10-f70',
+    system: 'icd10cm',
+    code: 'F70',
+    name: 'Mild intellectual disabilities',
+    chapter: 'F70–F98 Developmental & Behavioral',
+    aliases: ['IDD', 'mental retardation'],
   },
   {
     id: 'icd10-f84-0',
@@ -1363,12 +2177,29 @@ export const ICD10CM_DIAGNOSES = [
     aliases: ['ADHD'],
     specifierGroups: ADHD_SPECIFIERS,
   },
+  {
+    id: 'icd10-f91-3',
+    system: 'icd10cm',
+    code: 'F91.3',
+    name: 'Oppositional defiant disorder',
+    chapter: 'F70–F98 Developmental & Behavioral',
+    aliases: ['ODD'],
+  },
+  {
+    id: 'icd10-f95-2',
+    system: 'icd10cm',
+    code: 'F95.2',
+    name: "Tourette's disorder",
+    chapter: 'F70–F98 Developmental & Behavioral',
+    aliases: ['tourette'],
+  },
 ];
 
 /**
- * ICD-11 Chapter 06 (6A00–6E8Z)
+ * ICD-11 Chapter 06 (6A00–6E8Z) & Sleep-Wake (7A00–7B2Z)
  */
 export const ICD11_DIAGNOSES = [
+  // Neurodevelopmental Disorders
   {
     id: 'icd11-6a00',
     system: 'icd11',
@@ -1378,12 +2209,36 @@ export const ICD11_DIAGNOSES = [
     aliases: ['IDD', 'intellectual disability'],
   },
   {
+    id: 'icd11-6a01',
+    system: 'icd11',
+    code: '6A01',
+    name: 'Developmental speech or language disorders',
+    chapter: 'Neurodevelopmental Disorders (6A00–6A0Z)',
+    aliases: ['speech disorder', 'language disorder'],
+  },
+  {
     id: 'icd11-6a02',
     system: 'icd11',
     code: '6A02',
     name: 'Autism spectrum disorder',
     chapter: 'Neurodevelopmental Disorders (6A00–6A0Z)',
     aliases: ['ASD', 'autism'],
+  },
+  {
+    id: 'icd11-6a03',
+    system: 'icd11',
+    code: '6A03',
+    name: 'Developmental learning disorder',
+    chapter: 'Neurodevelopmental Disorders (6A00–6A0Z)',
+    aliases: ['SLD', 'dyslexia', 'dyscalculia'],
+  },
+  {
+    id: 'icd11-6a04',
+    system: 'icd11',
+    code: '6A04',
+    name: 'Developmental motor coordination disorder',
+    chapter: 'Neurodevelopmental Disorders (6A00–6A0Z)',
+    aliases: ['DCD', 'dyspraxia'],
   },
   {
     id: 'icd11-6a05',
@@ -1405,12 +2260,22 @@ export const ICD11_DIAGNOSES = [
     ],
   },
   {
+    id: 'icd11-6a06',
+    system: 'icd11',
+    code: '6A06',
+    name: 'Stereotyped movement disorder',
+    chapter: 'Neurodevelopmental Disorders (6A00–6A0Z)',
+    aliases: ['stereotypic movement'],
+  },
+
+  // Schizophrenia & Catatonia
+  {
     id: 'icd11-6a20',
     system: 'icd11',
     code: '6A20',
     name: 'Schizophrenia',
-    chapter: 'Schizophrenia & Primary Psychotic (6A20–6A2Z)',
-    aliases: ['SCZ', 'schizophrenia'],
+    chapter: 'Schizophrenia, Psychotic & Catatonia (6A20–6A4Z)',
+    aliases: ['SCZ', 'schizophrenia', 'paranoid schizophrenia', 'catatonic schizophrenia'],
     specifierGroups: SCHIZOPHRENIA_COURSE,
   },
   {
@@ -1418,15 +2283,23 @@ export const ICD11_DIAGNOSES = [
     system: 'icd11',
     code: '6A21',
     name: 'Schizoaffective disorder',
-    chapter: 'Schizophrenia & Primary Psychotic (6A20–6A2Z)',
+    chapter: 'Schizophrenia, Psychotic & Catatonia (6A20–6A4Z)',
     aliases: ['SAD', 'schizoaffective'],
+  },
+  {
+    id: 'icd11-6a22',
+    system: 'icd11',
+    code: '6A22',
+    name: 'Schizotypal disorder',
+    chapter: 'Schizophrenia, Psychotic & Catatonia (6A20–6A4Z)',
+    aliases: ['STPD', 'schizotypal'],
   },
   {
     id: 'icd11-6a23',
     system: 'icd11',
     code: '6A23',
     name: 'Acute and transient psychotic disorder',
-    chapter: 'Schizophrenia & Primary Psychotic (6A20–6A2Z)',
+    chapter: 'Schizophrenia, Psychotic & Catatonia (6A20–6A4Z)',
     aliases: ['ATPD', 'brief psychotic disorder'],
   },
   {
@@ -1434,9 +2307,35 @@ export const ICD11_DIAGNOSES = [
     system: 'icd11',
     code: '6A24',
     name: 'Delusional disorder',
-    chapter: 'Schizophrenia & Primary Psychotic (6A20–6A2Z)',
+    chapter: 'Schizophrenia, Psychotic & Catatonia (6A20–6A4Z)',
     aliases: ['delusional'],
   },
+  {
+    id: 'icd11-6a40',
+    system: 'icd11',
+    code: '6A40',
+    name: 'Catatonia associated with another mental disorder',
+    chapter: 'Schizophrenia, Psychotic & Catatonia (6A20–6A4Z)',
+    aliases: ['catatonia', 'catatonic'],
+  },
+  {
+    id: 'icd11-6a41',
+    system: 'icd11',
+    code: '6A41',
+    name: 'Catatonia induced by substances or medications',
+    chapter: 'Schizophrenia, Psychotic & Catatonia (6A20–6A4Z)',
+    aliases: ['catatonia', 'drug-induced catatonia'],
+  },
+  {
+    id: 'icd11-6a4z',
+    system: 'icd11',
+    code: '6A4Z',
+    name: 'Catatonia, unspecified',
+    chapter: 'Schizophrenia, Psychotic & Catatonia (6A20–6A4Z)',
+    aliases: ['catatonia'],
+  },
+
+  // Mood Disorders
   {
     id: 'icd11-6a60',
     system: 'icd11',
@@ -1454,6 +2353,14 @@ export const ICD11_DIAGNOSES = [
     chapter: 'Mood Disorders (6A60–6A8Z)',
     aliases: ['BPAD II', 'Bipolar 2', 'BD-II'],
     specifierGroups: SEVERITY_GENERAL,
+  },
+  {
+    id: 'icd11-6a62',
+    system: 'icd11',
+    code: '6A62',
+    name: 'Cyclothymic disorder',
+    chapter: 'Mood Disorders (6A60–6A8Z)',
+    aliases: ['cyclothymia'],
   },
   {
     id: 'icd11-6a70',
@@ -1504,6 +2411,8 @@ export const ICD11_DIAGNOSES = [
     chapter: 'Mood Disorders (6A60–6A8Z)',
     aliases: ['PDD', 'dysthymia'],
   },
+
+  // Anxiety & Fear-Related Disorders
   {
     id: 'icd11-6b00',
     system: 'icd11',
@@ -1521,6 +2430,22 @@ export const ICD11_DIAGNOSES = [
     aliases: ['PD', 'panic'],
   },
   {
+    id: 'icd11-6b02',
+    system: 'icd11',
+    code: '6B02',
+    name: 'Agoraphobia',
+    chapter: 'Anxiety & Fear-Related Disorders (6B00–6B0Z)',
+    aliases: ['agoraphobia'],
+  },
+  {
+    id: 'icd11-6b03',
+    system: 'icd11',
+    code: '6B03',
+    name: 'Specific phobia',
+    chapter: 'Anxiety & Fear-Related Disorders (6B00–6B0Z)',
+    aliases: ['phobia'],
+  },
+  {
     id: 'icd11-6b04',
     system: 'icd11',
     code: '6B04',
@@ -1529,6 +2454,24 @@ export const ICD11_DIAGNOSES = [
     aliases: ['SAD', 'social phobia'],
   },
   {
+    id: 'icd11-6b05',
+    system: 'icd11',
+    code: '6B05',
+    name: 'Separation anxiety disorder',
+    chapter: 'Anxiety & Fear-Related Disorders (6B00–6B0Z)',
+    aliases: ['separation anxiety'],
+  },
+  {
+    id: 'icd11-6b06',
+    system: 'icd11',
+    code: '6B06',
+    name: 'Selective mutism',
+    chapter: 'Anxiety & Fear-Related Disorders (6B00–6B0Z)',
+    aliases: ['mutism'],
+  },
+
+  // Obsessive-Compulsive & Related
+  {
     id: 'icd11-6b20',
     system: 'icd11',
     code: '6B20',
@@ -1536,6 +2479,40 @@ export const ICD11_DIAGNOSES = [
     chapter: 'Obsessive-Compulsive & Related (6B20–6B2Z)',
     aliases: ['OCD'],
   },
+  {
+    id: 'icd11-6b21',
+    system: 'icd11',
+    code: '6B21',
+    name: 'Body dysmorphic disorder',
+    chapter: 'Obsessive-Compulsive & Related (6B20–6B2Z)',
+    aliases: ['BDD'],
+  },
+  {
+    id: 'icd11-6b23',
+    system: 'icd11',
+    code: '6B23',
+    name: 'Hypochondriasis (Health anxiety disorder)',
+    chapter: 'Obsessive-Compulsive & Related (6B20–6B2Z)',
+    aliases: ['IAD', 'hypochondriasis'],
+  },
+  {
+    id: 'icd11-6b24',
+    system: 'icd11',
+    code: '6B24',
+    name: 'Hoarding disorder',
+    chapter: 'Obsessive-Compulsive & Related (6B20–6B2Z)',
+    aliases: ['hoarding'],
+  },
+  {
+    id: 'icd11-6b25',
+    system: 'icd11',
+    code: '6B25',
+    name: 'Body-focused repetitive behaviour disorders (Trichotillomania / Excoriation)',
+    chapter: 'Obsessive-Compulsive & Related (6B20–6B2Z)',
+    aliases: ['TTM', 'hair pulling', 'skin picking'],
+  },
+
+  // Disorders Associated with Stress
   {
     id: 'icd11-6b40',
     system: 'icd11',
@@ -1553,6 +2530,14 @@ export const ICD11_DIAGNOSES = [
     aliases: ['CPTSD', 'complex PTSD'],
   },
   {
+    id: 'icd11-6b42',
+    system: 'icd11',
+    code: '6B42',
+    name: 'Prolonged grief disorder',
+    chapter: 'Disorders Associated with Stress (6B40–6B4Z)',
+    aliases: ['PGD', 'grief'],
+  },
+  {
     id: 'icd11-6b43',
     system: 'icd11',
     code: '6B43',
@@ -1560,6 +2545,34 @@ export const ICD11_DIAGNOSES = [
     chapter: 'Disorders Associated with Stress (6B40–6B4Z)',
     aliases: ['adjustment'],
   },
+
+  // Dissociative & Bodily Distress
+  {
+    id: 'icd11-6b60',
+    system: 'icd11',
+    code: '6B60',
+    name: 'Dissociative neurological symptom disorder',
+    chapter: 'Dissociative & Bodily Distress (6B60–6C2Z)',
+    aliases: ['FND', 'conversion disorder'],
+  },
+  {
+    id: 'icd11-6b64',
+    system: 'icd11',
+    code: '6B64',
+    name: 'Dissociative identity disorder',
+    chapter: 'Dissociative & Bodily Distress (6B60–6C2Z)',
+    aliases: ['DID'],
+  },
+  {
+    id: 'icd11-6c20',
+    system: 'icd11',
+    code: '6C20',
+    name: 'Bodily distress disorder',
+    chapter: 'Dissociative & Bodily Distress (6B60–6C2Z)',
+    aliases: ['SSD', 'somatoform'],
+  },
+
+  // Feeding or Eating Disorders
   {
     id: 'icd11-6b80',
     system: 'icd11',
@@ -1577,11 +2590,21 @@ export const ICD11_DIAGNOSES = [
     aliases: ['BN', 'bulimia'],
   },
   {
+    id: 'icd11-6b82',
+    system: 'icd11',
+    code: '6B82',
+    name: 'Binge eating disorder',
+    chapter: 'Feeding or Eating Disorders (6B80–6B8Z)',
+    aliases: ['BED'],
+  },
+
+  // Substance Use & Addictive Behaviours
+  {
     id: 'icd11-6c40',
     system: 'icd11',
     code: '6C40.2',
     name: 'Alcohol dependence',
-    chapter: 'Disorders Due to Substance Use (6C40–6C4Z)',
+    chapter: 'Substance Use & Addictive Behaviours (6C40–6C5Z)',
     aliases: ['AUD', 'ADS', 'alcoholism'],
   },
   {
@@ -1589,7 +2612,7 @@ export const ICD11_DIAGNOSES = [
     system: 'icd11',
     code: '6C41.2',
     name: 'Cannabis dependence',
-    chapter: 'Disorders Due to Substance Use (6C40–6C4Z)',
+    chapter: 'Substance Use & Addictive Behaviours (6C40–6C5Z)',
     aliases: ['CUD', 'cannabis'],
   },
   {
@@ -1597,15 +2620,57 @@ export const ICD11_DIAGNOSES = [
     system: 'icd11',
     code: '6C43.2',
     name: 'Opioid dependence',
-    chapter: 'Disorders Due to Substance Use (6C40–6C4Z)',
+    chapter: 'Substance Use & Addictive Behaviours (6C40–6C5Z)',
     aliases: ['OUD', 'opioid'],
+  },
+  {
+    id: 'icd11-6c50',
+    system: 'icd11',
+    code: '6C50',
+    name: 'Gambling disorder',
+    chapter: 'Substance Use & Addictive Behaviours (6C40–6C5Z)',
+    aliases: ['gambling'],
+  },
+  {
+    id: 'icd11-6c51',
+    system: 'icd11',
+    code: '6C51',
+    name: 'Gaming disorder',
+    chapter: 'Substance Use & Addictive Behaviours (6C40–6C5Z)',
+    aliases: ['internet gaming disorder'],
+  },
+
+  // Impulse, Disruptive & Personality Disorders
+  {
+    id: 'icd11-6c70',
+    system: 'icd11',
+    code: '6C73',
+    name: 'Intermittent explosive disorder',
+    chapter: 'Impulse, Disruptive & Personality (6C70–6D1Z)',
+    aliases: ['IED'],
+  },
+  {
+    id: 'icd11-6c90',
+    system: 'icd11',
+    code: '6C90',
+    name: 'Oppositional defiant disorder',
+    chapter: 'Impulse, Disruptive & Personality (6C70–6D1Z)',
+    aliases: ['ODD'],
+  },
+  {
+    id: 'icd11-6c91',
+    system: 'icd11',
+    code: '6C91',
+    name: 'Conduct-dissocial disorder',
+    chapter: 'Impulse, Disruptive & Personality (6C70–6D1Z)',
+    aliases: ['CD', 'conduct disorder'],
   },
   {
     id: 'icd11-6d10',
     system: 'icd11',
     code: '6D10',
     name: 'Personality disorder',
-    chapter: 'Personality Disorders (6D10–6D11)',
+    chapter: 'Impulse, Disruptive & Personality (6C70–6D1Z)',
     aliases: ['PD', 'BPD', 'borderline'],
     specifierGroups: [
       ...SEVERITY_GENERAL,
@@ -1616,6 +2681,8 @@ export const ICD11_DIAGNOSES = [
       },
     ],
   },
+
+  // Neurocognitive & Sleep-Wake
   {
     id: 'icd11-6d70',
     system: 'icd11',
@@ -1639,6 +2706,14 @@ export const ICD11_DIAGNOSES = [
     name: 'Chronic insomnia',
     chapter: 'Sleep-Wake Disorders (7A00–7B2Z)',
     aliases: ['insomnia'],
+  },
+  {
+    id: 'icd11-7a01',
+    system: 'icd11',
+    code: '7A01',
+    name: 'Short-term insomnia',
+    chapter: 'Sleep-Wake Disorders (7A00–7B2Z)',
+    aliases: ['acute insomnia'],
   },
 ];
 
